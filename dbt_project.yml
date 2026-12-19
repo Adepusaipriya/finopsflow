@@ -1,0 +1,4 @@
+name: finopsflow
+version: "1.0"
+profile: finopsflow
+model-paths: ["models"]

@@ -1,0 +1,6 @@
+finopsflow:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: finops.duckdb
