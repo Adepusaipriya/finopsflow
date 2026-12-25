@@ -41,3 +41,21 @@ Power BI, scikit-learn, Plotly, Docker
 - One premium user is assumed to use as much shared compute and database capacity as 3 free users.
 - Business units in the Sankey diagram are mock names.
 - FOCUS mapping covers the main columns only, not the full 1.0 specification.
+
+
+## Dashboard screenshots
+
+### Cost per premium user (Power BI)
+![Cost per premium user](screenshots/1_cost_per_user.png)
+
+### AWS vs Microsoft cost (Power BI)
+![AWS vs Microsoft](screenshots/2_aws_vs_microsoft.png)
+
+### Cost by service type (Power BI)
+![Cost by service](screenshots/3_cost_by_service.png)
+
+### Cost waterfall (Power BI)
+![Waterfall](screenshots/4_waterfall.png)
+
+### Cloud spend Sankey diagram
+![Sankey](screenshots/5_sankey.png)
