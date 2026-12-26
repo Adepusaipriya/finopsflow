@@ -4,6 +4,7 @@ import pandas as pd
 
 ROWS = 100_000  # rows per cloud; we will increase this later
 rng = np.random.default_rng(42)
+region_rng = np.random.default_rng(99)  # separate, so the other numbers stay the same
 
 folder = Path("data/raw")
 folder.mkdir(parents=True, exist_ok=True)
@@ -23,6 +24,7 @@ aws = pd.DataFrame({
     "lineItem/UsageAmount": rng.uniform(0.1, 24, ROWS).round(2),
     "lineItem/UnblendedCost": random_costs(),
 })
+aws["product/region"] = region_rng.choice(["us-east-1", "eu-west-1", "ap-south-1"], ROWS)
 
 azure = pd.DataFrame({
     "Date": random_dates(),
@@ -32,6 +34,7 @@ azure = pd.DataFrame({
     "Quantity": rng.uniform(0.1, 24, ROWS).round(2),
     "CostInBillingCurrency": random_costs(),
 })
+azure["ResourceLocation"] = region_rng.choice(["eastus", "westeurope", "centralindia"], ROWS)
 
 aws.to_csv(folder / "aws_cur.csv", index=False)
 azure.to_csv(folder / "azure_billing.csv", index=False)

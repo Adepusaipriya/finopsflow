@@ -10,16 +10,18 @@ WITH combined AS (
            "lineItem/UsageAccountId" AS SubAccountId,
            "lineItem/ProductCode" AS ServiceName,
            "lineItem/ResourceId" AS ResourceId,
+           "product/region" AS RegionName,
            "lineItem/UsageAmount" AS ConsumedQuantity,
            "lineItem/UnblendedCost" AS BilledCost
     FROM aws_cur
     UNION ALL
     SELECT 'Microsoft', Date, SubscriptionId, MeterCategory,
-           ResourceId, Quantity, CostInBillingCurrency
+           ResourceId, ResourceLocation, Quantity, CostInBillingCurrency
     FROM azure_billing
 )
 SELECT *,
        BilledCost AS EffectiveCost,  -- mock data has no discounts
+       'Usage' AS ChargeCategory,    -- mock data has usage charges only
        CASE
            WHEN ServiceName IN ('AmazonEC2', 'Virtual Machines') THEN 'Compute'
            WHEN ServiceName IN ('AmazonRDS', 'SQL Database') THEN 'Databases'
@@ -30,11 +32,12 @@ FROM combined
 """)
 
 con.sql("""
-    SELECT ProviderName, ServiceCategory, COUNT(*) AS total_rows,
+    SELECT ProviderName, RegionName, ChargeCategory,
+           COUNT(*) AS total_rows,
            ROUND(SUM(EffectiveCost), 2) AS total_cost
     FROM focus_costs
-    GROUP BY ProviderName, ServiceCategory
-    ORDER BY ServiceCategory, ProviderName
+    GROUP BY ALL
+    ORDER BY ProviderName, RegionName
 """).show()
 
 con.close()
